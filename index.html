@@ -39,3 +39,20 @@ function changePrice(){let i=+document.getElementById('priceProd').value,n=+docu
 function addStock(){let i=+document.getElementById('stockProd').value,n=+document.getElementById('addQty').value;if(!n)return alert('Enter quantity');if(!confirm('Add '+n+' to '+products[i].name+'? New Balance will be '+(products[i].qty+n)))return;products[i].qty+=n;save();renderAll();checkAlarm();renderSettings();alert('Stock Added! New Balance: '+products[i].qty);}
 function renderAll(){renderProducts();renderCart();renderStock();renderDeni();renderReport();renderSettings();checkAlarm();}
 </script></body></html>
+<script>
+// Ficha Clear Cart kwa Cashiers
+setTimeout(function(){
+  try{
+    var user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    var role = (user.role || '').toLowerCase();
+    if(role && role !== 'admin'){
+      var btns = document.querySelectorAll('button');
+      btns.forEach(function(b){
+        if(b.textContent.toLowerCase().includes('clear cart')){
+          b.style.display = 'none';
+        }
+      });
+    }
+  }catch(e){}
+}, 500);
+</script>
