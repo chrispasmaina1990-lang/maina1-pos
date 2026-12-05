@@ -1,26 +1,79 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TEKA POS</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9;padding:10px}header{background:#0f172a;color:#fff;padding:15px;border-radius:10px;text-align:center}header h1{margin:0}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}.card{background:#fff;padding:12px;border-radius:10px;margin-top:10px}input,select,button{width:100%;padding:11px;margin:5px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}button{background:#16a34a;color:#fff;border:none;font-weight:bold}button.blue{background:#2563eb}button.red{background:#dc2626}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prod{border:1px solid #e2e8f0;padding:10px;border-radius:8px;text-align:center}.prod span{color:#16a34a;font-weight:bold}.tabs{display:flex;gap:5px;margin-top:10px}.tabs button{flex:1;background:#e2e8f0;color:#000}.tabs button.active{background:#0f172a;color:#fff}.hidden{display:none}.total{font-size:20px;font-weight:bold;text-align:right}</style></head><body>
 <header><h1>📱 TEKA POS</h1><p>Simu • Chargers • Accessories | <span id="userLabel">Haijaingia</span></p></header>
-<div id="loginBox" class="card"><h3>🔐 Ingia Kwanza</h3><select id="role"><option>Owner</option><option>Cashier</option><option>Storekeeper</option></select><input id="staffName" placeholder="Jina lako"><input id="pin" type="password" placeholder="PIN - Owner:1234 Cashier:1111 Store:2222"><button onclick="login()">INGIA</button></div>
+<div id="loginBox" class="card"><h3>🔐 Ingia Kwanza</h3><select id="role"><option>Owner</option><option>Cashier</option><option>Storekeeper</option></select><input id="staffName" placeholder="Jina lako - mfano Chrispas"><input id="pin" type="password" placeholder="PIN - Owner:1234 Cashier:1111 Store:2222"><button onclick="login()">INGIA</button></div>
 <div id="main" class="hidden"><div class="tabs"><button id="t1" class="active" onclick="showTab('sales')">🛒 Uza</button><button id="t2" onclick="showTab('stock')">📦 Stock</button><button id="t3" onclick="showTab('deni')">📒 Deni</button><button id="t4" onclick="showTab('report')">📊 Ripoti</button></div>
-<div id="tab-sales" class="card"><h3>🛒 Chagua Bidhaa</h3><input id="search" placeholder="Tafuta..." oninput="renderProducts()"><div id="products" class="grid"></div><h3>🧾 Cart</h3><div id="cart"></div><div class="total">Jumla: Ksh <span id="total">0</span></div><select id="payMethod"><option>M-Pesa</option><option>Cash</option><option>Deni / Mkopo</option></select><input id="custName" placeholder="Jina la mteja (kwa Deni)"><button onclick="checkout()">✅ MALIZA MAUZO</button><button class="red" onclick="clearCart()">Futa Cart</button></div>
-<div id="tab-stock" class="card hidden"><h3>📦 Stock</h3><input id="newName" placeholder="Jina la bidhaa"><input id="newPrice" type="number" placeholder="Bei"><input id="newQty" type="number" placeholder="Idadi"><button class="blue" onclick="addProduct()">➕ Ongeza</button><div id="stockList"></div></div>
-<div id="tab-deni" class="card hidden"><h3>📒 Deni</h3><div id="deniList"></div></div>
+<div id="tab-sales" class="card"><h3>🛒 Chagua Bidhaa</h3><input id="search" placeholder="Tafuta - gas, phone, earphones..." oninput="renderProducts()"><div id="products" class="grid"></div><h3>🧾 Cart</h3><div id="cart"></div><div class="total">Jumla: Ksh <span id="total">0</span></div><select id="payMethod"><option>M-Pesa</option><option>Cash</option><option>Deni / Mkopo</option></select><input id="custName" placeholder="Jina la mteja (kwa Deni)"><button onclick="checkout()">✅ MALIZA MAUZO</button><button class="red" onclick="clearCart()">Futa Cart</button></div>
+<div id="tab-stock" class="card hidden"><h3>📦 Stock Halisi</h3><input id="newName" placeholder="Jina la bidhaa"><input id="newPrice" type="number" placeholder="Bei"><input id="newQty" type="number" placeholder="Idadi"><button class="blue" onclick="addProduct()">➕ Ongeza</button><div id="stockList"></div></div>
+<div id="tab-deni" class="card hidden"><h3>📒 Deni - Sharon • Mama • Stella • Wambugu</h3><div id="deniList"></div></div>
 <div id="tab-report" class="card hidden"><h3>📊 Ripoti</h3><p>Mauzo leo: <b>Ksh <span id="todaySales">0</span></b> | Mauzo: <b><span id="salesCount">0</span></b></p><div id="salesList"></div><button class="red" onclick="logout()">Toka</button></div></div>
 <script>
-let products=JSON.parse(localStorage.getItem('teka_products')||'null')||[{name:'Tecno Pop 8',price:12500,qty:5},{name:'Itel A70',price:10500,qty:5},{name:'Samsung A05',price:15500,qty:3},{name:'Infinix Smart 8',price:13500,qty:4},{name:'Charger Type-C',price:500,qty:20},{name:'Charger Micro',price:400,qty:20},{name:'Charger iPhone',price:600,qty:10},{name:'Earphones',price:350,qty:25},{name:'Cable Type-C',price:300,qty:20},{name:'Cable Micro',price:250,qty:20},{name:'Memory 32GB',price:800,qty:10},{name:'Memory 64GB',price:1200,qty:8},{name:'Phone Cover',price:300,qty:30},{name:'Screen Guard',price:200,qty:30},{name:'Radio',price:1500,qty:5},{name:'USB 32GB',price:1000,qty:10}];
+let products=JSON.parse(localStorage.getItem('teka_products_v2')||'null')||[
+{name:'Gas Cylinder',price:0,qty:40},
+{name:'Phone',price:0,qty:62},
+{name:'Earphones Oraimo',price:0,qty:5},
+{name:'Earphones 150',price:150,qty:10},
+{name:'Earphones 100',price:100,qty:6},
+{name:'Earphone 200',price:200,qty:7},
+{name:'Charger Oraimo',price:0,qty:7},
+{name:'Battery Villaone',price:0,qty:0},
+{name:'Charger Itel',price:0,qty:0},
+{name:'Charger za Kawaida',price:0,qty:7},
+{name:'Cable Oraimo',price:0,qty:8},
+{name:'Cable za Kawaida',price:0,qty:7},
+{name:'Burner 500',price:500,qty:12},
+{name:'Burner 300',price:300,qty:2},
+{name:'Burner with Bluetooth',price:0,qty:7},
+{name:'Regulator',price:0,qty:1},
+{name:'Extension',price:0,qty:8},
+{name:'Torch',price:0,qty:8},
+{name:'Headphone',price:0,qty:3},
+{name:'Memory Card 2GB',price:0,qty:3},
+{name:'Memory Card 4GB',price:0,qty:2},
+{name:'Memory Card 8GB',price:0,qty:10},
+{name:'Memory Card 16GB',price:0,qty:5},
+{name:'Memory Card 32GB',price:0,qty:2},
+{name:'Memory Card 64GB',price:0,qty:0},
+{name:'USB 2GB',price:0,qty:3},
+{name:'USB 4GB',price:0,qty:6},
+{name:'USB 8GB',price:0,qty:3},
+{name:'USB 16GB',price:0,qty:1},
+{name:'USB 32GB',price:0,qty:1},
+{name:'USB 64GB',price:0,qty:2},
+{name:'Radio',price:0,qty:14},
+{name:'Aerials',price:0,qty:5},
+{name:'Batteries Cheap',price:0,qty:11},
+{name:'Batteries Expensive',price:0,qty:7},
+{name:'Knife',price:0,qty:3},
+{name:'Guards',price:0,qty:1},
+{name:'Key Holder',price:0,qty:38},
+{name:'Nail Cutter',price:0,qty:29},
+{name:'Car Charger',price:0,qty:7},
+{name:'Powerbank',price:0,qty:2},
+{name:'Bluetooth',price:0,qty:1},
+{name:'Majani 240g',price:0,qty:66},
+{name:'Majani 500g',price:0,qty:1},
+{name:'Majani 100g',price:0,qty:0},
+{name:'Majani 50g',price:0,qty:5},
+{name:'Header',price:0,qty:0},
+{name:'Tester',price:0,qty:10},
+{name:'Earpods',price:0,qty:6},
+{name:'Mpesa Kit',price:0,qty:3},
+{name:'Excellent Charger',price:0,qty:1},
+{name:'Decorative Lights',price:0,qty:4}
+];
 let cart=[],sales=JSON.parse(localStorage.getItem('teka_sales')||'[]'),deni=JSON.parse(localStorage.getItem('teka_deni')||'[]');
-function save(){localStorage.setItem('teka_products',JSON.stringify(products));localStorage.setItem('teka_sales',JSON.stringify(sales));localStorage.setItem('teka_deni',JSON.stringify(deni));}
-function login(){let r=document.getElementById('role').value,n=document.getElementById('staffName').value,p=document.getElementById('pin').value;let pins={Owner:'1234',Cashier:'1111',Storekeeper:'2222'};if(!n)return alert('Weka jina');if(p!==pins[r])return alert('PIN sio sahihi');document.getElementById('loginBox').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('userLabel').innerText=r+' - '+n;renderAll();}
+function save(){localStorage.setItem('teka_products_v2',JSON.stringify(products));localStorage.setItem('teka_sales',JSON.stringify(sales));localStorage.setItem('teka_deni',JSON.stringify(deni));}
+function login(){let r=document.getElementById('role').value,n=document.getElementById('staffName').value,p=document.getElementById('pin').value;let pins={Owner:'1234',Cashier:'1111',Storekeeper:'2222'};if(!n)return alert('Weka jina lako - sio PIN');if(p!==pins[r])return alert('PIN sio sahihi');document.getElementById('loginBox').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('userLabel').innerText=r+' - '+n;renderAll();}
 function logout(){location.reload();}
 function showTab(t){['sales','stock','deni','report'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');['t1','t2','t3','t4'].forEach(x=>document.getElementById(x).classList.remove('active'));if(t=='sales')document.getElementById('t1').classList.add('active');if(t=='stock')document.getElementById('t2').classList.add('active');if(t=='deni')document.getElementById('t3').classList.add('active');if(t=='report')document.getElementById('t4').classList.add('active');renderAll();}
-function renderProducts(){let s=(document.getElementById('search').value||'').toLowerCase();let h='';products.forEach((p,i)=>{if(p.name.toLowerCase().includes(s)){h+=`<div class="prod"><b>${p.name}</b><br><span>Ksh ${p.price}</span><br><small>Stock: ${p.qty}</small><br><button ${p.qty<=0?'disabled':''} onclick="addToCart(${i})">+ Weka</button></div>`}});document.getElementById('products').innerHTML=h;}
+function renderProducts(){let s=(document.getElementById('search').value||'').toLowerCase();let h='';products.forEach((p,i)=>{if(p.name.toLowerCase().includes(s)){h+=`<div class="prod"><b>${p.name}</b><br><span>${p.price>0?'Ksh '+p.price:'Weka bei'}</span><br><small>Stock: ${p.qty} ${p.qty<=0?'- OUT':''}</small><br><button ${p.qty<=0?'disabled':''} onclick="addToCart(${i})">+ Weka</button></div>`}});document.getElementById('products').innerHTML=h;}
 function addToCart(i){let p=products[i];if(p.qty<=0)return alert('Imeisha!');let f=cart.find(c=>c.name==p.name);if(f)f.qty++;else cart.push({name:p.name,price:p.price,qty:1});renderCart();}
 function renderCart(){let h='',t=0;cart.forEach((c,i)=>{let s=c.price*c.qty;t+=s;h+=`<div>${c.name} x ${c.qty} = ${s} <button class="red" style="width:auto;padding:5px 10px" onclick="cart.splice(${i},1);renderCart()">X</button></div>`});document.getElementById('cart').innerHTML=h||'Cart tupu';document.getElementById('total').innerText=t;}
 function clearCart(){cart=[];renderCart();}
 function checkout(){if(!cart.length)return alert('Cart tupu');let total=cart.reduce((a,c)=>a+c.price*c.qty,0);let pay=document.getElementById('payMethod').value;let cust=document.getElementById('custName').value||'Mteja';if(pay.includes('Deni')&&!document.getElementById('custName').value)return alert('Weka jina la mteja');cart.forEach(c=>{let p=products.find(x=>x.name==c.name);if(p)p.qty-=c.qty;});sales.push({items:cart.map(c=>c.name+' x'+c.qty).join(', '),total,pay,cust,date:new Date().toLocaleString()});if(pay.includes('Deni'))deni.push({cust,total,items:cart.map(c=>c.name+' x'+c.qty).join(', '),date:new Date().toLocaleString(),paid:false});cart=[];save();renderAll();alert('Mauzo yamefanikiwa! '+total+' - '+pay);}
 function addProduct(){let n=document.getElementById('newName').value,p=+document.getElementById('newPrice').value,q=+document.getElementById('newQty').value;if(!n||!p)return alert('Jaza jina na bei');products.push({name:n,price:p,qty:q||0});save();renderAll();alert('Imeongezwa!');}
-function renderStock(){let h='';products.forEach(p=>{h+=`<div>${p.name} - ${p.price} - Stock: ${p.qty}</div>`});document.getElementById('stockList').innerHTML=h;}
+function renderStock(){let h='';products.forEach(p=>{h+=`<div>${p.name} - ${p.price>0?p.price:'Bei 0'} - Stock: ${p.qty}</div>`});document.getElementById('stockList').innerHTML=h;}
 function renderDeni(){let h='';if(!deni.length)h='Hakuna deni';deni.forEach((d,i)=>{h+=`<div><b>${d.cust}</b> - ${d.total} - ${d.items}<br><button style="width:auto" onclick="payDeni(${i})">${d.paid?'✅ Imelipwa':'Lipa Sasa'}</button></div>`});document.getElementById('deniList').innerHTML=h;}
 function payDeni(i){deni[i].paid=true;save();renderAll();}
 function renderReport(){let today=new Date().toDateString();let todays=sales.filter(s=>new Date(s.date).toDateString()==today);let sum=todays.reduce((a,s)=>a+s.total,0);document.getElementById('todaySales').innerText=sum;document.getElementById('salesCount').innerText=todays.length;let h='';sales.slice().reverse().forEach(s=>{h+=`<div>${s.date} - ${s.cust} - ${s.items} - <b>${s.total}</b> (${s.pay})</div>`});document.getElementById('salesList').innerHTML=h||'Hakuna mauzo';}
